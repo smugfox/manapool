@@ -20,19 +20,19 @@ type Finding = {
 const FINDINGS: Finding[] = [
   {
     n: "01",
-    title: "Shipping costs more than the cards, and the cart doesn’t say so",
-    body: "Checkout is the main button. “Optimize price” sits under it, and nothing says it’s worth $11.18.",
+    title: "The cart doesn’t tell you shipping costs more than the cards",
+    body: "Checkout is the big blue button. “Optimize price” sits under it, with nothing to say it would save $11.18 on this cart.",
     rating: "High impact, low effort",
     rows: [
-      { label: "Now", text: "Checkout first, Optimize price under it", was: true },
-      { label: "Change to", text: "A shipping check at the top of the cart that runs the optimizer on its own" },
+      { label: "Now", text: "Checkout first, Optimize price underneath", was: true },
+      { label: "Change to", text: "When shipping is more than the cards, say so at the top of the cart and run the optimizer right there" },
     ],
-    link: { href: "#fix", text: "The working version is above" },
+    link: { href: "#fix", text: "Try it in the cart above" },
   },
   {
     n: "02",
-    title: "“Mass entry” doesn’t say what it does",
-    body: "It’s the only link to the optimizer in the main nav, and it names the input box instead of the result. The URL behind it, /add-deck, says it better.",
+    title: "“Mass entry” doesn’t tell you what you’ll get",
+    body: "It’s the only nav link to the optimizer. The name describes the text box, not what happens after you paste your list. Even the URL, /add-deck, says it better.",
     rating: "Medium impact, low effort",
     rows: [
       { label: "Now", text: "Mass entry", was: true },
@@ -49,12 +49,12 @@ const FINDINGS: Finding[] = [
   },
   {
     n: "03",
-    title: "The return policy only shows up in the footer",
-    body: "The policy is good: damaged cards, wrong cards and condition disputes are covered, and Mana Pool makes the final call. Next to + Add, a first-time buyer sees a seller name, a sales count and a city, and nothing about what happens if the card shows up wrong.",
+    title: "The return policy is hidden in the footer",
+    body: "The return policy covers damaged cards, wrong items, and condition disputes, and Mana Pool makes the final call. That’s reassuring, but buyers have to find the policy themselves. Next to + Add you see a seller name, a sales count and a city. Nothing about what happens if the card shows up wrong.",
     rating: "Medium impact, low effort",
     rows: [
       { label: "Now", text: "A “Returns” link in the footer", was: true },
-      { label: "Change to", text: "“Every order is covered by our return policy,” next to Shipping and fees" },
+      { label: "Change to", text: "One line next to Shipping and fees: “Every order is covered by our return policy.”" },
     ],
     shots: [
       {
@@ -63,16 +63,16 @@ const FINDINGS: Finding[] = [
         mark: { left: 83.2, top: 13, width: 15.2, height: 14 },
       },
     ],
-    caption: "Card page, 1512px. The line would go beside Shipping and fees.",
+    caption: "Card page, 1512px. The line would go next to Shipping and fees.",
   },
   {
     n: "04",
-    title: "Search opens an empty panel while it loads",
-    body: "On a slower connection the suggestion panel is a blank white box for about a second. Change the query and the old results stay at full strength until the new ones land.",
+    title: "Search looks broken while it’s loading",
+    body: "On a slower connection, the suggestion box opens empty for about a second. If you change your search, the old results stay up until the new ones arrive, with nothing to show they’re out of date.",
     rating: "Medium impact, low effort",
     rows: [
-      { label: "Now", text: "Empty panel, then results", was: true },
-      { label: "Change to", text: "Placeholder rows while loading, and old results faded when the query changes" },
+      { label: "Now", text: "An empty box, then results", was: true },
+      { label: "Change to", text: "Show placeholder rows while it loads, and fade the old results as soon as the search changes" },
     ],
     shots: [
       {
@@ -85,12 +85,12 @@ const FINDINGS: Finding[] = [
   },
   {
     n: "05",
-    title: "The homepage names the optimizer but never shows it",
-    body: "The hero claims the best Cart Optimizer in the business, then shows a search box. One real result would do more than the claim.",
+    title: "The homepage talks up the optimizer but never shows it",
+    body: "The headline says Mana Pool has the best Cart Optimizer in the business. Then it shows a search box. One real example would be more convincing.",
     rating: "High impact, medium effort",
     rows: [
       { label: "Now", text: "“…with the best Cart Optimizer in the business.”", was: true },
-      { label: "Change to", text: "“12 cards from 12 sellers: $28.66. Optimized: 3 packages, $17.48.”" },
+      { label: "Change to", text: "Show a real result: “12 cards from 12 sellers: $28.66. Optimized: 3 packages, $17.48.”" },
     ],
     shots: [
       {
@@ -103,12 +103,12 @@ const FINDINGS: Finding[] = [
   },
   {
     n: "06",
-    title: "Listing prices leave out the 4.2% singles fee",
-    body: "The fee first shows up in the cart. Your fee page says prices on affiliate sites already include it. Your own listings don’t.",
+    title: "The price on the listing isn’t the price you pay",
+    body: "The 4.2% singles fee shows up for the first time in the cart. Your fee page says prices on affiliate sites already include it. Your own listings don’t.",
     rating: "Medium impact, medium effort",
     rows: [
       { label: "Now", text: "$8.47 on the listing, $8.82 in the cart", was: true },
-      { label: "Change to", text: "$8.82 on the listing, the way affiliates already show it" },
+      { label: "Change to", text: "Show $8.82 on the listing, like you already do for affiliates" },
     ],
     shots: [
       {
@@ -127,9 +127,9 @@ const FINDINGS: Finding[] = [
 ];
 
 const SMALLER = [
-  { n: "07", what: "The header changes between pages", now: "Full menu on the homepage, a hamburger elsewhere", to: "One header on every page" },
-  { n: "08", what: "URLs mix two styles", now: "/browse_sealed next to /add-deck", to: "Dashes everywhere, old routes redirected" },
-  { n: "09", what: "No shared page container", now: "Titles start 16px, 148px and 444px from the edge", to: "One container and one title style" },
+  { n: "07", what: "The header is different on the homepage", now: "Full menu on the homepage, a hamburger everywhere else", to: "Use the same header on every page" },
+  { n: "08", what: "URLs use two naming styles", now: "/browse_sealed next to /add-deck", to: "Switch to dashes and redirect the old URLs" },
+  { n: "09", what: "Pages don’t line up with each other", now: "Page titles start 16px, 148px and 444px from the edge", to: "One page container and one title style" },
 ];
 
 function Shots({ shots, caption }: { shots: Shot[]; caption?: string }) {
@@ -167,27 +167,26 @@ export default function AuditV3() {
         <div className="c1">
           <h1 id="thesis">Your cart charges more for shipping than for the cards.</h1>
           <p className="lede">
-            I pasted a 12-card Commander list into Mass entry. Every card came from a different seller, so the cart
-            shipped 12 packages. Your optimizer already finds a cart that costs $11.18 less. The cart never mentions
-            it.
+            I pasted a 12-card Commander list into Mass entry. The cart split it across 12 sellers, so I’d be
+            paying for 12 packages. Your optimizer finds a cart that’s $11.18 cheaper, but the cart never tells you.
           </p>
           <p className="lede">I have no connection to Mana Pool. Nobody asked me to do this.</p>
         </div>
         <dl className="c2 receipt">
           <div><dt>12 cards</dt><dd>$11.96</dd></div>
           <div className="cost"><dt>Shipping, 12 packages</dt><dd>$16.20</dd></div>
-          <div className="sum"><dt>The cart’s total</dt><dd>$28.66</dd></div>
-          <div className="save"><dt>Same cards, 3 packages, from your optimizer</dt><dd>$17.48</dd></div>
-          <div className="diff"><dt>Left on the table</dt><dd>$11.18</dd></div>
+          <div className="sum"><dt>Cart total</dt><dd>$28.66</dd></div>
+          <div className="save"><dt>Same cards from your optimizer, 3 packages</dt><dd>$17.48</dd></div>
+          <div className="diff"><dt>What you’d save</dt><dd>$11.18</dd></div>
         </dl>
       </section>
 
       <section className="v3-fix" id="fix" aria-labelledby="fix-title">
         <div className="v3-stack v3-fix-head">
-          <h2 id="fix-title">The fix, working</h2>
+          <h2 id="fix-title">A better cart</h2>
           <p>
-            When shipping is more than the cards, the cart says so and offers the optimizer’s result right there.
-            This is Mana Pool’s cart, rebuilt as a working prototype. Press Replay to watch the search.
+            When shipping costs more than the cards, the cart says so and shows what the optimizer found. This is
+            Mana Pool’s cart rebuilt as a working prototype. Hit Replay to watch the search.
           </p>
         </div>
         <CartFix compact settled />
@@ -195,8 +194,8 @@ export default function AuditV3() {
 
       <section className="v3-sec" aria-labelledby="findings">
         <div className="v3-stack v3-sec-head">
-          <h2 id="findings">Findings, cheapest wins first</h2>
-          <p>Each one is a change you could ship. Sorted by impact for the effort.</p>
+          <h2 id="findings">Findings</h2>
+          <p>Here’s what I’d fix first, starting with the biggest wins.</p>
         </div>
 
         {FINDINGS.map((f) => (
@@ -229,7 +228,7 @@ export default function AuditV3() {
         ))}
 
         <div className="v3-small">
-          <h3>Smaller fixes. Low impact on their own; one shared page container covers most of them.</h3>
+          <h3>A few smaller things. None of them matter much on their own, and a shared page layout would fix most of them.</h3>
           <table>
             <thead>
               <tr><th></th><th>Finding</th><th>Now</th><th>Change to</th></tr>
@@ -251,38 +250,38 @@ export default function AuditV3() {
       <section className="v3-sec" aria-labelledby="works">
         <div className="v3-stack v3-sec-head">
           <h2 id="works">What already works</h2>
-          <p>Most of the changes above move things you already have to where people decide.</p>
+          <p>A lot of Mana Pool is already good. Most of my fixes just move the good parts to where people make decisions.</p>
         </div>
         <ul className="v3-stack v3-works">
-          <li><b>The optimizer.</b> Three ways to buy the same list, with the tradeoff in plain numbers. It took 39% off mine.</li>
-          <li><b>The cart’s math.</b> It already knows shipping and the card subtotal, which is all the shipping check needs.</li>
-          <li><b>The return policy.</b> Strong, with Mana Pool as the final call. It needs one line where people buy.</li>
-          <li><b>Affiliate pricing.</b> Already all-in. The same number fits your own listings.</li>
-          <li><b>Browsing and deck entry.</b> Big card images, deep filters, and a list parser that takes most formats.</li>
-          <li><b>Mobile and checkout.</b> Card pages built for phones, and guest checkout that goes straight to payment.</li>
+          <li><b>The optimizer.</b> It found three ways to buy my list and took 39% off. It’s the best thing on the site.</li>
+          <li><b>Browsing.</b> Big card images, lots of filters, and clear condition badges.</li>
+          <li><b>Deck entry.</b> Paste a list in almost any format and it figures it out, with thumbnails as you type.</li>
+          <li><b>The cart.</b> Grouped by seller, with letter or tracked shipping and every fee listed.</li>
+          <li><b>Phones.</b> Card pages were clearly designed for phones, not just shrunk down.</li>
+          <li><b>Guest checkout.</b> You can go straight to payment without making an account.</li>
         </ul>
       </section>
 
       <section className="v3-sec v3-method" aria-labelledby="method">
         <div className="v3-stack">
-          <h2 id="method">Method</h2>
+          <h2 id="method">How I did this</h2>
           <div>
             <p>
-              First visit as a new buyer in August 2026. Every finding rechecked on the live site on 30 November 2026,
-              signed out, in a clean browser, at 1512px and 390px, through checkout up to the payment form. No
-              payment details entered, no order placed.
+              I first used Mana Pool as a new buyer in August 2026. On 30 November 2026 I checked every finding again
+              on the live site, signed out, in a clean browser, at 1512px and 390px. I went through checkout up to the
+              payment form but didn’t enter payment details or place an order.
             </p>
             <p>
-              The numbers come from one 12-card Commander list. Prices change daily, so the same list will give
-              different totals. Search was tested on a connection slowed to about 0.7 Mbps. Layout measurements come
-              from the browser. Seller names and per-card prices in the prototype are made up; its totals are real.
+              The numbers come from one 12-card Commander list. Prices change daily, so the same list will give you
+              different totals. I tested search on a connection slowed to about 0.7 Mbps and measured layout in the
+              browser. The seller names and per-card prices in the prototype are made up, but its totals are real.
             </p>
           </div>
         </div>
       </section>
 
       <footer className="v3-close v3-stack">
-        <p>If this is useful, I’d like to walk you through it. 20 minutes.</p>
+        <p>If this is useful, I’m happy to walk you through it. It takes about 20 minutes.</p>
         <p className="links">
           <a href="mailto:robinfoxin@gmail.com">robinfoxin@gmail.com</a>
           <span className="sep" aria-hidden="true" />
