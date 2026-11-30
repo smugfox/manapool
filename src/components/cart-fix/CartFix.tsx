@@ -24,7 +24,7 @@ type Choice = "lowest" | "fewest";
 
 /* ---------------- shared cart pieces ---------------- */
 
-function Summary({ t, emphasizeOptimize = false }: { t: Totals; emphasizeOptimize?: boolean }) {
+function Summary({ t, showOptimize = true }: { t: Totals; showOptimize?: boolean }) {
   return (
     <div className="cf-summary">
       <h4>Order summary</h4>
@@ -39,7 +39,7 @@ function Summary({ t, emphasizeOptimize = false }: { t: Totals; emphasizeOptimiz
       <button type="button" className="cf-btn cf-primary" tabIndex={-1} aria-disabled="true">
         Checkout
       </button>
-      {!emphasizeOptimize && (
+      {showOptimize && (
         <button type="button" className="cf-btn cf-secondary" tabIndex={-1} aria-disabled="true">
           Optimize price
         </button>
@@ -77,9 +77,20 @@ function SellerBlock({ s }: { s: Seller }) {
   );
 }
 
-function SellerList({ sellers }: { sellers: Seller[] }) {
+function SellerList({ sellers, compact }: { sellers: Seller[]; compact: boolean }) {
   const [open, setOpen] = useState(false);
-  const shown = open ? sellers : sellers.slice(0, 3);
+  const pk = sellers.length === 1 ? "package" : "packages";
+  if (compact && !open) {
+    return (
+      <button type="button" className="cf-collapsed" onClick={() => setOpen(true)}>
+        <span>
+          {sellers.length} {sellers.length === 1 ? "seller" : "sellers"}, {sellers.length} {pk}
+        </span>
+        <span className="cf-collapsed-act">Show items</span>
+      </button>
+    );
+  }
+  const shown = open || compact ? sellers : sellers.slice(0, 3);
   const hidden = sellers.length - shown.length;
   return (
     <div className="cf-sellers">
@@ -96,6 +107,24 @@ function SellerList({ sellers }: { sellers: Seller[] }) {
 }
 
 /* ---------------- the fix: shipping check + inline optimizer ---------------- */
+
+function Bars({ cards, shipping }: { cards: number; shipping: number }) {
+  const max = Math.max(cards, shipping);
+  return (
+    <div className="cf-bars">
+      <div>
+        <span>Cards</span>
+        <i style={{ width: `${(cards / max) * 100}%` }} />
+        <b>{money(cards)}</b>
+      </div>
+      <div className="is-ship">
+        <span>Shipping</span>
+        <i style={{ width: `${(shipping / max) * 100}%` }} />
+        <b>{money(shipping)}</b>
+      </div>
+    </div>
+  );
+}
 
 function ShippingCheck({
   base,
@@ -126,17 +155,14 @@ function ShippingCheck({
   if (phase === "applied") {
     return (
       <div className="cf-check cf-check-done" role="status">
-        <p className="cf-check-title">
-          You saved {money(saved)}.
+        <p className="cf-check-title">You saved {money(saved)}</p>
+        <Bars cards={picked.subtotal} shipping={picked.shipping} />
+        <p className="cf-check-body">
+          Same {base.items} cards, now in {picked.packages} {picked.packages === 1 ? "package" : "packages"}.{" "}
+          <button type="button" className="cf-link" onClick={onUndo}>
+            Undo
+          </button>
         </p>
-        <p>
-          Your {base.items} cards now ship in {picked.packages}{" "}
-          {picked.packages === 1 ? "package" : "packages"}. Shipping went from{" "}
-          {money(base.shipping)} to {money(picked.shipping)}.
-        </p>
-        <button type="button" className="cf-link" onClick={onUndo}>
-          Undo
-        </button>
       </div>
     );
   }
@@ -159,10 +185,9 @@ function ShippingCheck({
   return (
     <div className="cf-check" role="region" aria-label="Shipping check">
       <p className="cf-check-title">Shipping costs more than your cards</p>
-      <p>
-        {money(base.shipping)} to ship {money(base.subtotal)} of cards. Your{" "}
-        {base.items} cards come from {base.packages} sellers, and each one ships
-        separately.
+      <Bars cards={base.subtotal} shipping={base.shipping} />
+      <p className="cf-check-body">
+        Your {base.items} cards come from {base.packages} sellers, and each one ships separately.
       </p>
 
       <div aria-live="polite">
@@ -186,33 +211,25 @@ function ShippingCheck({
               ] as const
             ).map(([key, label, t]) => (
               <label key={key} className={`cf-option ${choice === key ? "is-on" : ""}`}>
-                <input
-                  type="radio"
-                  name="cf-choice"
-                  checked={choice === key}
-                  onChange={() => setChoice(key)}
-                />
+                <input type="radio" name="cf-choice" checked={choice === key} onChange={() => setChoice(key)} />
                 <span className="cf-option-main">
                   <span className="cf-option-label">{label}</span>
                   <span className="cf-option-meta">
                     {t.packages} {t.packages === 1 ? "package" : "packages"}, {money(t.shipping)} shipping
                   </span>
                 </span>
-                <span className="cf-option-price">
-                  {money(t.total)}
-                  <span className="cf-option-save">Save {money(base.total - t.total)}</span>
-                </span>
+                <span className="cf-option-price">{money(t.total)}</span>
               </label>
             ))}
-            <p className="cf-note">Same cards, minimum condition LP. Some come from different printings.</p>
             <div className="cf-actions">
               <button type="button" className="cf-btn cf-primary" onClick={onApply}>
-                Use this cart
+                Use this cart, save {money(saved)}
               </button>
               <button type="button" className="cf-btn cf-secondary" onClick={onKeep}>
-                Keep my cart
+                Keep mine
               </button>
             </div>
+            <p className="cf-note">Same cards, minimum condition LP. Some come from different printings.</p>
           </fieldset>
         )}
       </div>
@@ -220,24 +237,42 @@ function ShippingCheck({
   );
 }
 
-function CartAfter({ scenario, runKey }: { scenario: Scenario; runKey: number }) {
+function CartAfter({
+  scenario,
+  runKey,
+  compact,
+  settled,
+}: {
+  scenario: Scenario;
+  runKey: number;
+  compact: boolean;
+  settled: boolean;
+}) {
   const base = scenario === "mass" ? MASS_ENTRY : HEALTHY;
   const baseT = totals(base);
   const triggered = baseT.shipping > baseT.subtotal;
 
-  const [phase, setPhase] = useState<Phase>("checking");
-  const [elapsed, setElapsed] = useState(0);
+  // "settled" opens on the result; Replay (runKey > 0) always shows the search.
+  const restOnResult = settled && runKey === 0;
+  const [phase, setPhase] = useState<Phase>(restOnResult ? "found" : "checking");
+  const [elapsed, setElapsed] = useState(restOnResult ? SEARCH_DONE_AT : 0);
   const [choice, setChoice] = useState<Choice>("lowest");
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(restOnResult);
   const ref = useRef<HTMLDivElement>(null);
 
   // Reset when the scenario changes or Replay is pressed.
   useEffect(() => {
-    setPhase("checking");
-    setElapsed(0);
     setChoice("lowest");
-    setStarted(false);
-  }, [scenario, runKey]);
+    if (settled && runKey === 0) {
+      setPhase("found");
+      setElapsed(SEARCH_DONE_AT);
+      setStarted(true);
+    } else {
+      setPhase("checking");
+      setElapsed(0);
+      setStarted(runKey > 0);
+    }
+  }, [scenario, runKey, settled]);
 
   // Start the search once the cart is on screen, so a reader sees it happen.
   useEffect(() => {
@@ -285,7 +320,7 @@ function CartAfter({ scenario, runKey }: { scenario: Scenario; runKey: number })
         <h3>Cart</h3>
         <span>{t.items} items</span>
       </div>
-      {triggered && (
+      {triggered ? (
         <ShippingCheck
           base={baseT}
           phase={phase}
@@ -297,14 +332,22 @@ function CartAfter({ scenario, runKey }: { scenario: Scenario; runKey: number })
           onUndo={() => setPhase("found")}
           onReopen={() => setPhase("found")}
         />
+      ) : (
+        <p className="cf-quiet">
+          No check here: shipping ({money(baseT.shipping)}) is less than the cards ({money(baseT.subtotal)}).
+        </p>
       )}
-      <Summary t={t} emphasizeOptimize={triggered && phase !== "dismissed"} />
-      <SellerList sellers={current} key={`${scenario}-${phase === "applied" ? choice : "base"}-${runKey}`} />
+      <Summary t={t} showOptimize={!triggered || phase === "dismissed"} />
+      <SellerList
+        sellers={current}
+        compact={compact}
+        key={`${scenario}-${phase === "applied" ? choice : "base"}-${runKey}`}
+      />
     </div>
   );
 }
 
-function CartBefore({ scenario }: { scenario: Scenario }) {
+function CartBefore({ scenario, compact }: { scenario: Scenario; compact: boolean }) {
   const sellers = scenario === "mass" ? MASS_ENTRY : HEALTHY;
   const t = totals(sellers);
   return (
@@ -314,14 +357,14 @@ function CartBefore({ scenario }: { scenario: Scenario }) {
         <span>{t.items} items</span>
       </div>
       <Summary t={t} />
-      <SellerList sellers={sellers} key={scenario} />
+      <SellerList sellers={sellers} compact={compact} key={scenario} />
     </div>
   );
 }
 
 /* ---------------- the comparison ---------------- */
 
-export default function CartFix() {
+export default function CartFix({ compact = false, settled = false }: { compact?: boolean; settled?: boolean }) {
   const [scenario, setScenario] = useState<Scenario>("mass");
   const [tab, setTab] = useState<"before" | "after">("after");
   const [runKey, setRunKey] = useState(0);
@@ -331,6 +374,7 @@ export default function CartFix() {
       <style dangerouslySetInnerHTML={{ __html: CART_FIX_CSS }} />
 
       <div className="cf-controls">
+        <span className="cf-controls-label">Cart</span>
         <div className="cf-seg" role="group" aria-label="Cart to show">
           <button type="button" aria-pressed={scenario === "mass"} onClick={() => setScenario("mass")}>
             12 cards, 12 sellers
@@ -344,7 +388,7 @@ export default function CartFix() {
         </button>
       </div>
 
-      <div className="cf-tabs" role="tablist" aria-label="Before or after">
+      <div className="cf-seg cf-tabs" role="tablist" aria-label="Before or after">
         <button type="button" role="tab" aria-selected={tab === "before"} onClick={() => setTab("before")}>
           Today
         </button>
@@ -356,19 +400,13 @@ export default function CartFix() {
       <div className="cf-compare" data-tab={tab}>
         <section className="cf-pane cf-pane-before" aria-label="Today">
           <p className="cf-pane-label">Today</p>
-          <CartBefore scenario={scenario} />
+          <CartBefore scenario={scenario} compact={compact} />
         </section>
         <section className="cf-pane cf-pane-after" aria-label="With the fix">
           <p className="cf-pane-label">With the fix</p>
-          <CartAfter scenario={scenario} runKey={runKey} />
+          <CartAfter scenario={scenario} runKey={runKey} compact={compact} settled={settled} />
         </section>
       </div>
-
-      <p className="cf-rule">
-        {scenario === "mass"
-          ? "The check appears when shipping is more than the card subtotal. The cart already has both numbers."
-          : "Shipping here is less than the cards, so the check stays hidden and the cart looks like it does today."}
-      </p>
     </div>
   );
 }

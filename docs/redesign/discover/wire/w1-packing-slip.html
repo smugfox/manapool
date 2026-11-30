@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W1 Packing Slip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Martian+Mono:wdth,wght@75..112.5,400;75..112.5,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EFE7D3;--ink:#2B1E3F;--ink2:#6B5A2E;--rule:#CDBF9C;--cost:#C2264F;--save:#1F7A2E}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.6 Literata,serif}
+.wrap{max-width:1100px;margin:0 auto;padding:56px 32px 120px}
+.mono{font-family:"Martian Mono",monospace;font-stretch:87.5%}
+.note{position:fixed;top:12px;right:12px;background:#111;color:#fff;font:12px/1.4 system-ui;padding:8px 10px;max-width:260px;z-index:9}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--ink);padding-bottom:10px}
+.slip{margin-top:48px;display:grid;grid-template-columns:7fr 3fr;gap:0 48px}
+.slip h1{font:600 22px/1.3 Literata,serif;grid-column:1/-1;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;grid-column:1/-1;font-size:14px}
+th{font-weight:400;color:var(--ink2);text-align:left;padding:6px 0;border-bottom:1px solid var(--ink)}
+td{padding:7px 0;border-bottom:1px solid var(--rule)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.ship{color:var(--cost)}
+tr.tot td{border-bottom:3px double var(--ink);font-weight:600;font-size:16px;padding-top:12px}
+.big{margin-top:40px;grid-column:1/-1;display:flex;align-items:baseline;gap:28px;flex-wrap:wrap}
+.big s{font:600 88px/1 "Martian Mono";font-stretch:112.5%;color:var(--cost);text-decoration-thickness:6px}
+.big b{font:600 88px/1 "Martian Mono";font-stretch:112.5%;color:var(--save)}
+.big p{max-width:30ch;font-size:17px}
+.items{margin-top:96px}
+.items h2{font:400 14px/1 "Martian Mono";border-bottom:1px solid var(--ink);padding-bottom:10px;color:var(--ink2)}
+.item{display:grid;grid-template-columns:48px 7fr 3fr;gap:0 32px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.item .no{font:600 15px/1.6 "Martian Mono";color:var(--ink2)}
+.item h3{font:600 21px/1.35 Literata,serif;margin-bottom:8px}
+.item p{color:#4a3d58;font-size:17px}
+.item .do{margin-top:10px;color:var(--ink)}
+.item .do b{font-weight:600}
+.meta{font:400 13px/1.9 "Martian Mono";text-align:right}
+.bar{display:inline-block;height:6px;background:var(--ink);vertical-align:middle;margin-left:8px}
+@media(max-width:700px){.slip,.item{grid-template-columns:1fr}.item .no{margin-bottom:4px}.meta{text-align:left}.big s,.big b{font-size:56px}table{font-size:12px}.hide-m{display:none}}
+</style></head><body>
+<div class="note">W1 Packing Slip. The converged seed direction: the audit is an itemized document, numbers carry the argument.</div>
+<div class="wrap">
+  <div class="top mono"><span>Audit of manapool.com. Robin Fox</span><span>Rechecked 30 Nov 2026</span></div>
+  <section class="slip">
+    <h1>One 12-card order, as the cart priced it.</h1>
+    <table>
+      <tr><th>Card</th><th class="hide-m">Seller</th><th class="n">Card</th><th class="n">Shipping</th></tr>
+      <tr><td>Sol Ring</td><td class="hide-m">Seller 1 of 12</td><td class="n mono">1.18</td><td class="n mono ship">1.35</td></tr>
+      <tr><td>Arcane Signet</td><td class="hide-m">Seller 2 of 12</td><td class="n mono">0.62</td><td class="n mono ship">1.35</td></tr>
+      <tr><td>Command Tower</td><td class="hide-m">Seller 3 of 12</td><td class="n mono">0.28</td><td class="n mono ship">1.35</td></tr>
+      <tr><td>Exotic Orchard</td><td class="hide-m">Seller 10 of 12</td><td class="n mono">0.15</td><td class="n mono ship">1.35</td></tr>
+      <tr><td style="color:var(--ink2)">8 more cards, 8 more sellers</td><td class="hide-m"></td><td class="n mono">9.73</td><td class="n mono ship">10.80</td></tr>
+      <tr class="tot"><td>Subtotal</td><td class="hide-m"></td><td class="n mono">11.96</td><td class="n mono ship">16.20</td></tr>
+    </table>
+    <div class="big"><s>$28.66</s><b>$17.48</b><p>Same 12 cards through your optimizer: 3 packages instead of 12. The cart never offers it.</p></div>
+  </section>
+  <section class="items">
+    <h2>Findings, by impact for the effort</h2>
+    <div class="item"><span class="no">01</span><div><h3>Shipping costs more than the cards, and the cart doesn't say so</h3><p>Checkout is the main button. "Optimize price" sits under it, and nothing says it's worth $11.18.</p><p class="do"><b>Do:</b> when shipping is more than the cards, say it at the top of the cart and run the optimizer there.</p></div><div class="meta">Impact high<span class="bar" style="width:60px"></span><br>Effort small<span class="bar" style="width:18px"></span></div></div>
+    <div class="item"><span class="no">02</span><div><h3>"Mass entry" doesn't tell a new buyer what it does</h3><p>It's the only nav link to the optimizer, and it names the input box.</p><p class="do"><b>Do:</b> call it "Price a decklist".</p></div><div class="meta">Impact medium<span class="bar" style="width:40px"></span><br>Effort very small<span class="bar" style="width:8px"></span></div></div>
+  </section>
+</div></body></html>

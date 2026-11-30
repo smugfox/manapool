@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W3 Errata</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#F7F5F0;color:#151311;font:400 20px/1.5 "Crimson Pro",serif}
+.note{position:fixed;top:12px;right:12px;background:#111;color:#fff;font:12px/1.4 system-ui;padding:8px 10px;max-width:260px;z-index:9}
+.mono{font-family:"Spline Sans Mono",monospace;font-size:13px;letter-spacing:0}
+.wrap{max-width:820px;margin:0 auto;padding:72px 28px 140px}
+.head{border-bottom:1px solid #151311;padding-bottom:18px}
+.head .mono{color:#6b6359}
+h1{font:600 44px/1.1 "Crimson Pro";letter-spacing:-0.01em;margin:22px 0 14px}
+.lede{font-size:21px;color:#3b352e;max-width:36ch}
+.ruling{padding:44px 0;border-bottom:1px solid #d9d3c7}
+.ruling .mono{color:#6b6359;display:flex;justify-content:space-between}
+.ruling h2{font:600 26px/1.25 "Crimson Pro";margin:12px 0 18px}
+.ed{display:grid;grid-template-columns:90px 1fr;gap:10px 18px;align-items:baseline}
+.ed dt{font-family:"Spline Sans Mono";font-size:12px;color:#6b6359;padding-top:4px}
+.old{text-decoration:line-through;text-decoration-color:#A3271E;text-decoration-thickness:2px;color:#6b6359}
+.new{font-weight:600}
+.why{margin-top:18px;color:#3b352e;font-size:18px;max-width:58ch}
+.shot{margin-top:22px;height:150px;border:1px solid #cfc8ba;display:grid;place-items:center;color:#8a8276;font:13px "Spline Sans Mono";background:#fff}
+@media(max-width:640px){h1{font-size:34px}.ed{grid-template-columns:1fr}.ed dt{padding-top:10px}}
+</style></head><body>
+<div class="note">W3 Errata. Magic-native: each finding is written like an Oracle ruling. The old behavior is struck, the new wording printed underneath. Anyone who plays reads the format instantly.</div>
+<div class="wrap">
+  <div class="head"><div class="mono">Unofficial errata for manapool.com. Robin Fox. Effective 30 Nov 2026.</div>
+  <h1>Nine rulings for the store, ordered by impact for the effort.</h1>
+  <p class="lede">Most of these change wording or placement, not features. The hard parts are already built.</p></div>
+
+  <div class="ruling"><div class="mono"><span>Ruling 1</span><span>Impact high. Effort small.</span></div>
+    <h2>The cart</h2>
+    <dl class="ed"><dt>Printed</dt><dd class="old">Checkout. Then, under it: Optimize price.</dd>
+    <dt>Oracle</dt><dd class="new">If shipping costs more than the cards, the cart says so and offers the optimizer first: "$16.20 to ship $11.96 of cards. Optimized: $17.48."</dd></dl>
+    <p class="why">On a 12-card list from Mass entry, every card came from a different seller. The optimizer finds a cart that's $11.18 cheaper. Nothing points to it.</p>
+    <div class="shot">Cropped screenshot of the live cart, annotated</div>
+  </div>
+
+  <div class="ruling"><div class="mono"><span>Ruling 2</span><span>Impact medium. Effort very small.</span></div>
+    <h2>Main navigation</h2>
+    <dl class="ed"><dt>Printed</dt><dd class="old">Mass entry</dd><dt>Oracle</dt><dd class="new">Price a decklist</dd></dl>
+    <p class="why">It's the only link to the optimizer, and the name describes the input box, not what you get.</p>
+  </div>
+</div></body></html>
