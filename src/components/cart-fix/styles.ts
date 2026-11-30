@@ -78,7 +78,7 @@ export const CART_FIX_CSS = `
 .cf-more:hover{background:#f8fafc}
 
 /* the shipping check */
-.cf-check{background:var(--cf-amber-soft);border:1px solid var(--cf-amber-line);border-left:4px solid var(--cf-amber);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.cf-check{background:var(--cf-amber-soft);border:1px solid var(--cf-amber-line);border-radius:8px;padding:14px 16px;margin-bottom:12px}
 .cf-check p{margin:0}
 .cf-check p+p,.cf-check p+div{margin-top:6px}
 .cf-check-title{font-weight:700;font-size:15px;color:#78350f}
@@ -99,7 +99,7 @@ export const CART_FIX_CSS = `
 .cf-actions .cf-btn{width:auto;flex:1}
 .cf-actions .cf-btn+.cf-btn{margin-top:0}
 .cf-link{border:0;background:none;padding:0;color:var(--cf-blue);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.cf-check-done{background:#f0fdf4;border-color:#a7e3bd;border-left-color:var(--cf-green)}
+.cf-check-done{background:#f0fdf4;border-color:#a7e3bd}
 .cf-check-done .cf-check-title{color:#14532d}
 .cf-check-done .cf-link{margin-top:8px}
 .cf-check-min{padding:10px 14px}

@@ -17,7 +17,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://manapool-audit.vercel.app"),
+  metadataBase: new URL("https://manapool.mrkitsune.com"),
   title: {
     default: "Mana Pool · Product & UX Audit",
     template: "%s · Mana Pool Audit",

@@ -6,6 +6,22 @@ export const metadata: Metadata = {
   title: { absolute: "Mana Pool audit, November 2026" },
   description:
     "A first-time buyer's audit of manapool.com, rechecked on the live site on 30 November 2026. Nine findings ranked by impact for the effort.",
+  openGraph: {
+    title: "Shipping can cost more than the cards. Your optimizer already fixes that.",
+    description:
+      "An independent audit of manapool.com, November 2026. Nine findings ranked by impact for the effort, with a working fix for the first one.",
+    url: "/v2",
+    siteName: "Mana Pool audit by Robin Fox",
+    images: [{ url: "/og-v2.png", width: 1200, height: 630 }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shipping can cost more than the cards. Your optimizer already fixes that.",
+    description:
+      "An independent audit of manapool.com, November 2026. Nine findings ranked by impact for the effort.",
+    images: ["/og-v2.png"],
+  },
 };
 
 export default function V2Layout({ children }: { children: React.ReactNode }) {

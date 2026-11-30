@@ -5,6 +5,21 @@ export const metadata: Metadata = {
   title: { absolute: "Cart shipping check, before and after" },
   description:
     "A working prototype for finding 1 of the Mana Pool audit: tell buyers when shipping costs more than their cards, and offer the optimizer in the cart.",
+  openGraph: {
+    title: "Tell people when shipping costs more than their cards",
+    description:
+      "A working before and after for the Mana Pool cart. $28.66 in 12 packages, down to $17.48 in 3.",
+    url: "/v2/fix",
+    siteName: "Mana Pool audit by Robin Fox",
+    images: [{ url: "/og-fix.png", width: 1200, height: 630 }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tell people when shipping costs more than their cards",
+    description: "A working before and after for the Mana Pool cart.",
+    images: ["/og-fix.png"],
+  },
 };
 
 export default function FixPage() {
