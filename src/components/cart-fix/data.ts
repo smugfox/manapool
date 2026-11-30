@@ -96,19 +96,6 @@ export const FEWEST: Seller[] = [
   },
 ];
 
-/* A cart where shipping is already fine: the banner should not appear. */
-export const HEALTHY: Seller[] = [
-  {
-    name: "Summit Singles",
-    lines: [
-      { name: "Sol Ring", set: "Commander Masters", cond: "NM", price: 1.25 },
-      { name: "Swords to Plowshares", set: "Commander Masters", cond: "NM", price: 1.75 },
-      { name: "Lightning Greaves", set: "Commander Masters", cond: "NM", price: 2.2 },
-      { name: "Path to Exile", set: "Double Masters", cond: "LP", price: 1.8 },
-    ],
-  },
-];
-
 /* The interim results the optimizer reports while it searches, like the live one does. */
 export const SEARCH_STEPS = [
   { at: 500, label: "5 packages", total: 19.92 },

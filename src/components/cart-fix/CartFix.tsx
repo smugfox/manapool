@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   FEWEST,
   FREE_TRACKED_AT,
-  HEALTHY,
   LETTER_SHIPPING,
   LOWEST,
   MASS_ENTRY,
@@ -18,7 +17,6 @@ import {
 } from "./data";
 import { CART_FIX_CSS } from "./styles";
 
-type Scenario = "mass" | "healthy";
 type Phase = "checking" | "found" | "applied" | "dismissed";
 type Choice = "lowest" | "fewest";
 
@@ -237,20 +235,8 @@ function ShippingCheck({
   );
 }
 
-function CartAfter({
-  scenario,
-  runKey,
-  compact,
-  settled,
-}: {
-  scenario: Scenario;
-  runKey: number;
-  compact: boolean;
-  settled: boolean;
-}) {
-  const base = scenario === "mass" ? MASS_ENTRY : HEALTHY;
-  const baseT = totals(base);
-  const triggered = baseT.shipping > baseT.subtotal;
+function CartAfter({ runKey, compact, settled }: { runKey: number; compact: boolean; settled: boolean }) {
+  const baseT = totals(MASS_ENTRY);
 
   // "settled" opens on the result; Replay (runKey > 0) always shows the search.
   const restOnResult = settled && runKey === 0;
@@ -260,7 +246,7 @@ function CartAfter({
   const [started, setStarted] = useState(restOnResult);
   const ref = useRef<HTMLDivElement>(null);
 
-  // Reset when the scenario changes or Replay is pressed.
+  // Reset when Replay is pressed.
   useEffect(() => {
     setChoice("lowest");
     if (settled && runKey === 0) {
@@ -272,11 +258,11 @@ function CartAfter({
       setElapsed(0);
       setStarted(runKey > 0);
     }
-  }, [scenario, runKey, settled]);
+  }, [runKey, settled]);
 
   // Start the search once the cart is on screen, so a reader sees it happen.
   useEffect(() => {
-    if (started || !triggered) return;
+    if (started) return;
     const el = ref.current;
     if (!el || !("IntersectionObserver" in window)) {
       setStarted(true);
@@ -294,7 +280,7 @@ function CartAfter({
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [started, triggered, scenario, runKey]);
+  }, [started, runKey]);
 
   // Simulated search timing, matching how the live optimizer reports interim results.
   useEffect(() => {
@@ -311,7 +297,7 @@ function CartAfter({
     return () => window.clearInterval(id);
   }, [started, phase]);
 
-  const current = phase === "applied" ? (choice === "lowest" ? LOWEST : FEWEST) : base;
+  const current = phase === "applied" ? (choice === "lowest" ? LOWEST : FEWEST) : MASS_ENTRY;
   const t = totals(current);
 
   return (
@@ -320,36 +306,25 @@ function CartAfter({
         <h3>Cart</h3>
         <span>{t.items} items</span>
       </div>
-      {triggered ? (
-        <ShippingCheck
-          base={baseT}
-          phase={phase}
-          elapsed={elapsed}
-          choice={choice}
-          setChoice={setChoice}
-          onApply={() => setPhase("applied")}
-          onKeep={() => setPhase("dismissed")}
-          onUndo={() => setPhase("found")}
-          onReopen={() => setPhase("found")}
-        />
-      ) : (
-        <p className="cf-quiet">
-          No check here: shipping ({money(baseT.shipping)}) is less than the cards ({money(baseT.subtotal)}).
-        </p>
-      )}
-      <Summary t={t} showOptimize={!triggered || phase === "dismissed"} />
-      <SellerList
-        sellers={current}
-        compact={compact}
-        key={`${scenario}-${phase === "applied" ? choice : "base"}-${runKey}`}
+      <ShippingCheck
+        base={baseT}
+        phase={phase}
+        elapsed={elapsed}
+        choice={choice}
+        setChoice={setChoice}
+        onApply={() => setPhase("applied")}
+        onKeep={() => setPhase("dismissed")}
+        onUndo={() => setPhase("found")}
+        onReopen={() => setPhase("found")}
       />
+      <Summary t={t} showOptimize={phase === "dismissed"} />
+      <SellerList sellers={current} compact={compact} key={`${phase === "applied" ? choice : "base"}-${runKey}`} />
     </div>
   );
 }
 
-function CartBefore({ scenario, compact }: { scenario: Scenario; compact: boolean }) {
-  const sellers = scenario === "mass" ? MASS_ENTRY : HEALTHY;
-  const t = totals(sellers);
+function CartBefore({ compact }: { compact: boolean }) {
+  const t = totals(MASS_ENTRY);
   return (
     <div className="cf-cart">
       <div className="cf-cart-head">
@@ -357,7 +332,7 @@ function CartBefore({ scenario, compact }: { scenario: Scenario; compact: boolea
         <span>{t.items} items</span>
       </div>
       <Summary t={t} />
-      <SellerList sellers={sellers} compact={compact} key={scenario} />
+      <SellerList sellers={MASS_ENTRY} compact={compact} />
     </div>
   );
 }
@@ -365,28 +340,12 @@ function CartBefore({ scenario, compact }: { scenario: Scenario; compact: boolea
 /* ---------------- the comparison ---------------- */
 
 export default function CartFix({ compact = false, settled = false }: { compact?: boolean; settled?: boolean }) {
-  const [scenario, setScenario] = useState<Scenario>("mass");
   const [tab, setTab] = useState<"before" | "after">("after");
   const [runKey, setRunKey] = useState(0);
 
   return (
     <div className="cf-root">
       <style dangerouslySetInnerHTML={{ __html: CART_FIX_CSS }} />
-
-      <div className="cf-controls">
-        <span className="cf-controls-label">Cart</span>
-        <div className="cf-seg" role="group" aria-label="Cart to show">
-          <button type="button" aria-pressed={scenario === "mass"} onClick={() => setScenario("mass")}>
-            12 cards, 12 sellers
-          </button>
-          <button type="button" aria-pressed={scenario === "healthy"} onClick={() => setScenario("healthy")}>
-            4 cards, 1 seller
-          </button>
-        </div>
-        <button type="button" className="cf-replay" onClick={() => setRunKey((k) => k + 1)}>
-          Replay
-        </button>
-      </div>
 
       <div className="cf-seg cf-tabs" role="tablist" aria-label="Before or after">
         <button type="button" role="tab" aria-selected={tab === "before"} onClick={() => setTab("before")}>
@@ -399,12 +358,19 @@ export default function CartFix({ compact = false, settled = false }: { compact?
 
       <div className="cf-compare" data-tab={tab}>
         <section className="cf-pane cf-pane-before" aria-label="Today">
-          <p className="cf-pane-label">Today</p>
-          <CartBefore scenario={scenario} compact={compact} />
+          <div className="cf-pane-head">
+            <p className="cf-pane-label">Today</p>
+          </div>
+          <CartBefore compact={compact} />
         </section>
         <section className="cf-pane cf-pane-after" aria-label="With the fix">
-          <p className="cf-pane-label">With the fix</p>
-          <CartAfter scenario={scenario} runKey={runKey} compact={compact} settled={settled} />
+          <div className="cf-pane-head">
+            <p className="cf-pane-label">With the fix</p>
+            <button type="button" className="cf-replay" onClick={() => setRunKey((k) => k + 1)}>
+              Replay
+            </button>
+          </div>
+          <CartAfter runKey={runKey} compact={compact} settled={settled} />
         </section>
       </div>
     </div>

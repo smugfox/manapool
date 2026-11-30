@@ -163,30 +163,25 @@ export default function AuditV3() {
         <span className="what">An audit of manapool.com for the Mana Pool team. Rechecked 30 November 2026.</span>
       </header>
 
-      <section className="v3-open v3-cols" aria-labelledby="thesis">
-        <div className="c1">
-          <h1 id="thesis">Your cart charges more for shipping than for the cards.</h1>
+      <section className="v3-open" aria-labelledby="thesis">
+        <h1 id="thesis">Your cart charges more for shipping than for the cards.</h1>
+        <div className="v3-open-text">
           <p className="lede">
             I pasted a 12-card Commander list into Mass entry. The cart split it across 12 sellers, so I’d be
-            paying for 12 packages. Your optimizer finds a cart that’s $11.18 cheaper, but the cart never tells you.
+            paying $16.20 to ship $11.96 of cards in 12 packages. Your optimizer finds a cart that’s $11.18
+            cheaper, but the cart never tells you.
           </p>
           <p className="lede">I have no connection to Mana Pool. Nobody asked me to do this.</p>
         </div>
-        <dl className="c2 receipt">
-          <div><dt>12 cards</dt><dd>$11.96</dd></div>
-          <div className="cost"><dt>Shipping, 12 packages</dt><dd>$16.20</dd></div>
-          <div className="sum"><dt>Cart total</dt><dd>$28.66</dd></div>
-          <div className="save"><dt>Same cards from your optimizer, 3 packages</dt><dd>$17.48</dd></div>
-          <div className="diff"><dt>What you’d save</dt><dd>$11.18</dd></div>
-        </dl>
       </section>
 
       <section className="v3-fix" id="fix" aria-labelledby="fix-title">
         <div className="v3-stack v3-fix-head">
           <h2 id="fix-title">A better cart</h2>
           <p>
-            When shipping costs more than the cards, the cart says so and shows what the optimizer found. This is
-            Mana Pool’s cart rebuilt as a working prototype. Hit Replay to watch the search.
+            When shipping costs more than the cards, the cart says so and shows what the optimizer found. On a
+            normal cart nothing changes. This is Mana Pool’s cart rebuilt as a working prototype. Hit Replay to
+            watch the search.
           </p>
         </div>
         <CartFix compact settled />

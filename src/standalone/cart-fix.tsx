@@ -18,7 +18,7 @@ function Page() {
       <ul>
         <li>
           <b>One check, using numbers the cart already has.</b> If shipping is more than the card
-          subtotal, show the message. Otherwise the cart stays as it is today. Switch to &ldquo;4 cards, 1 seller&rdquo; to see that case.
+          subtotal, show the message. Otherwise the cart stays as it is today.
         </li>
         <li>
           <b>The optimizer runs on its own.</b> No second button. It reports its best result so far

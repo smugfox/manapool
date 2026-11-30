@@ -48,7 +48,7 @@ export default function FixPage() {
           <li>
             <b>One check, using numbers the cart already has.</b> If shipping
             is more than the card subtotal, show the message. Otherwise the
-            cart stays exactly as it is today. Switch to &ldquo;4 cards, 1 seller&rdquo; above to see that case.
+            cart stays exactly as it is today.
           </li>
           <li>
             <b>The optimizer runs on its own.</b> No second button. It reports

@@ -40,8 +40,9 @@ body:has(.v3) { background: #F7F6F2; }
 .v3-head .what { color: var(--muted); }
 
 /* opening: thesis left, receipt right */
-.v3-open { padding: 72px 0 96px; align-items: start; }
-.v3-open h1 { font: 700 60px/1.03 var(--sans); letter-spacing: -0.035em; margin: 0 0 32px; }
+.v3-open { padding: 72px 0 80px; }
+.v3-open-text { max-width: 640px; margin-top: 24px; }
+.v3-open h1 { font: 700 48px/1.08 var(--sans); letter-spacing: -0.03em; margin: 0; max-width: 18ch; }
 .v3-open .lede { font-size: 19px; line-height: 1.55; color: var(--body); }
 .v3-open .lede + .lede { margin-top: 16px; }
 .receipt { margin: 8px 0 0; border-top: 1px solid var(--ink); }
@@ -138,8 +139,8 @@ body:has(.v3) { background: #F7F6F2; }
 @media (max-width: 1000px) {
   .v3-cols { grid-template-columns: 1fr; }
   .v3-cols > .c2 { grid-column: 1; }
-  .v3-open h1 { font-size: 48px; }
-  .v3-open .receipt { margin-top: 40px; }
+  .v3-open h1 { font-size: 42px; }
+
   .v3-fix-head p, .v3-sec-head p { margin-top: 10px; }
   .v3-f .c2 { margin-top: 24px; }
   .v3-method .c2 { margin-top: 10px; }
