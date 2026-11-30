@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const CHAPTERS = [
+const DEFAULT_CHAPTERS = [
   { id: "good", label: "The good parts" },
   { id: "bug", label: "The bug" },
   { id: "wins", label: "Easy wins" },
@@ -13,8 +13,11 @@ const CHAPTERS = [
 ];
 
 /** Sticky chapter rail with scroll-spy. Hidden under 1100px via CSS. */
-export default function ChapNav() {
-  const [active, setActive] = useState("good");
+type Chapter = { id: string; label: string };
+
+export default function ChapNav({ chapters = DEFAULT_CHAPTERS }: { chapters?: Chapter[] }) {
+  const CHAPTERS = chapters;
+  const [active, setActive] = useState(chapters[0].id);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -38,7 +41,7 @@ export default function ChapNav() {
       if (el) io.observe(el);
     }
     return () => io.disconnect();
-  }, []);
+  }, [CHAPTERS]);
 
   return (
     <nav className="chapnav" aria-label="Chapters">

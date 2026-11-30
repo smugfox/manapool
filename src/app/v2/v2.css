@@ -1,0 +1,70 @@
+/* v2 additions on top of the shared tokens and components.css.
+   Ranked findings: a rank number in the gutter, impact and effort as plain text. */
+
+.site-nav.v2 .theme-toggle { margin-left: auto; }
+
+.hero .byline { margin-top: var(--space-5); font: var(--type-body-sm); color: var(--color-on-surface-muted); }
+
+/* ranked finding */
+.ranked { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 var(--space-4); }
+.ranked + .ranked { margin-top: var(--space-8); }
+.ranked .n {
+  font: 500 30px/1.15 var(--font-heading); color: var(--tier);
+  font-variant-numeric: tabular-nums; padding-top: 2px;
+}
+.ranked h3 { margin-bottom: var(--space-3); max-width: var(--measure); }
+.ranked .cost {
+  display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-4); font: var(--type-label); color: var(--color-on-surface-muted);
+}
+.ranked .cost b { color: var(--color-on-surface); font-weight: 600; }
+.ranked .prose { max-width: var(--measure); }
+.ranked .prose p { color: var(--color-on-surface-muted); }
+.ranked .prose p + p { margin-top: var(--space-3); }
+.ranked .prose b { color: var(--color-on-surface); font-weight: 500; }
+
+.ev { margin-top: var(--space-5); max-width: 58rem; }
+.ev img { border: 1px solid var(--color-border); }
+.ev figcaption { margin-top: var(--space-2); font: var(--type-caption); color: var(--color-on-surface-muted); }
+
+/* numbers table inside finding 1 */
+.nums { margin-top: var(--space-4); border-collapse: collapse; font: var(--type-body); max-width: 30rem; width: 100%; }
+.nums th, .nums td { text-align: left; padding: 6px 0; border-top: 1px solid var(--color-border); }
+.nums th { font: var(--type-label); color: var(--color-on-surface-muted); font-weight: 500; }
+.nums td + td, .nums th + th { text-align: right; font-variant-numeric: tabular-nums; padding-left: var(--space-4); white-space: nowrap; }
+.nums .hi { color: var(--cat-fix); font-weight: 600; }
+.nums .good { color: var(--cat-good); font-weight: 600; }
+
+.tier-divider {
+  margin: var(--space-8) 0 var(--space-5); padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-strong);
+  font: var(--type-label); color: var(--color-on-surface-muted); max-width: 58rem;
+}
+
+/* leverage list */
+.lever { list-style: none; margin-top: var(--space-5); max-width: 58rem; }
+.lever li {
+  display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--space-5);
+  padding: var(--space-5) 0; border-top: 1px solid var(--color-border);
+}
+.lever li:last-child { border-bottom: 1px solid var(--color-border); }
+.lever b { font: 600 17px/1.4 var(--font-heading); color: var(--color-on-surface); }
+.lever p { color: var(--color-on-surface-muted); }
+.lever .feeds { margin-top: var(--space-2); font: var(--type-body-sm); color: var(--color-on-surface-muted); }
+
+@media (max-width: 620px) {
+  .ranked { grid-template-columns: 36px minmax(0, 1fr); gap: 0 var(--space-3); }
+  .ranked .n { font-size: 24px; }
+  .lever li { grid-template-columns: 1fr; gap: var(--space-2); }
+  .nums { font: var(--type-body-sm); }
+  .nums th { font-size: 12px; }
+  .nums td + td, .nums th + th { padding-left: var(--space-2); }
+}
+
+/* before/after page */
+.fix-hero { padding-bottom: var(--space-6); }
+.fix-hero h1 { max-width: 22ch; }
+.fix-notes { margin-top: var(--space-8); max-width: var(--measure); }
+.fix-notes .keeps { margin-top: var(--space-4); }
+.fix-fine { margin-top: var(--space-5); font: var(--type-body-sm); color: var(--color-on-surface-muted); }
+.ba-link { display: inline-block; margin-top: var(--space-3); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

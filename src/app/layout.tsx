@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
-import SiteNav from "@/components/SiteNav";
-import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 import "@/styles/components.css";
 
@@ -59,9 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{if(localStorage.getItem('mp-audit-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}`,
           }}
         />
-        <SiteNav />
-        <main>{children}</main>
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );
